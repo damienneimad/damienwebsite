@@ -130,15 +130,19 @@ article {
     /* transition: transform 0.3s ease, box-shadow 0.3s ease; */ /* Modified for scroll animation */
     border-radius: 5px; /* Added a subtle border-radius */
     
-    /* Added for scroll animation */
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.6s ease-out, transform 0.3s ease-out, box-shadow 0.3s ease-in-out; /* Adjusted transform duration, changed box-shadow easing */
+    transition: transform 0.3s ease-out, box-shadow 0.3s ease-in-out;
 }
 
-article.is-visible {
-    opacity: 1;
-    transform: translateY(0);
+/* Cards stay readable even if the scroll observer never runs. */
+@media (prefers-reduced-motion: no-preference) {
+    article.is-visible {
+        animation: projectArrival 0.4s ease-out;
+    }
+}
+
+@keyframes projectArrival {
+    from { opacity: 0.75; translate: 0 12px; }
+    to { opacity: 1; translate: 0 0; }
 }
 
 article:hover {
