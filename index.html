@@ -7,90 +7,80 @@
 <meta name="description" content="Damien Lando’s software portfolio. Python, SQL, API testing and engineering in Berlin.">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f5f8;color:#142940;font:16px/1.6 system-ui,sans-serif}
-header{background:white;border-bottom:1px solid #dfe5ec}
-nav,main,footer{width:min(1040px,94%);margin:auto}
-nav,footer,.row{display:flex;align-items:center;gap:24px}
-nav{height:74px;font-size:15px}
-a{color:#095fac;text-decoration:none;font-weight:600}
-a:hover{text-decoration:underline}
-nav a{color:#354b61}
-.brand{font-size:21px;font-weight:760;letter-spacing:-.8px;margin-right:auto;color:#142940}
-.brand b{color:#0875d1}
-main{margin-top:28px}
-section{background:white;border:1px solid #dfe5ec;border-radius:18px;overflow:hidden;padding:28px 32px;margin-bottom:20px;scroll-margin-top:16px}
-#profile{padding:0}
-svg{display:block;width:100%;height:clamp(150px,20vw,224px)}
-.intro{padding:0 36px 32px}
-.avatar{margin-top:-76px;position:relative;display:grid;place-items:center;background:#102e54;color:white;width:146px;height:146px;border:6px solid white;border-radius:50%;font-size:54px;font-weight:650;letter-spacing:-3px}
-.row{justify-content:space-between;margin-bottom:12px}
-.actions{display:flex;gap:10px;padding-top:14px}
-.actions a{border:1px solid #0967bd;border-radius:30px;padding:8px 20px;font-size:15px}
-.actions a:first-child{background:#0967bd;color:white}
+:root{--ink:#f3f2eb;--acid:#d0ff50;--line:#34343b;--mono:12px 'Courier New',monospace}
+body{margin:0;background:#09090e;color:var(--ink);font:17px/1.55 Arial,sans-serif}
+::selection{background:var(--acid);color:black}
+main,nav,footer{width:min(90%,1500px);margin:auto}
+nav,footer,.actions,.strip,.skills{display:flex;align-items:center;gap:2em}
+nav,footer,.strip,.skills,.label,button,small{font:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+nav{height:82px;border-bottom:1px solid var(--line)}
+a{color:inherit;text-decoration:none}
+a:hover,a:focus-visible,button:hover{color:var(--acid)}
+.logo{font:bold italic 30px Arial;letter-spacing:-3px;margin-right:auto}
+.logo b,.label,footer a,h2 em{color:var(--acid)}
+#profile{isolation:isolate;position:relative;display:grid;align-items:center;min-height:clamp(580px,72vh,910px);padding:6vw 0}
+figure{margin:0;position:absolute;right:-4%;width:58%;height:100%;z-index:-1;background:radial-gradient(ellipse,#27174a70,transparent 69%)}
+canvas{width:100%;height:100%;display:block}
 h1,h2,h3,p{margin:0}
-h1{font-size:clamp(34px,5vw,46px);line-height:1.2;letter-spacing:-1.7px}
-h2{font-size:23px;letter-spacing:-.6px;margin-bottom:14px}
-h3{font-size:17px}
-p,small,footer{color:#496075}
-.role{font-size:21px;font-weight:500;color:#233f5c;margin:5px 0}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.tags span{background:#edf5ff;color:#115a9c;font-size:14px;font-weight:600;border-radius:8px;padding:5px 13px}
-.grid{display:grid;grid-template-columns:1.85fr 1fr;gap:20px}
-article+article{border-top:1px solid #e4e9ef;margin-top:18px;padding-top:18px}
-article p{margin-top:4px}
-small{font-size:14px}
-footer{justify-content:space-between;padding:6px 0 36px;font-size:14px}
-@media(max-width:760px){
-.grid{display:block}nav{gap:14px;font-size:14px;height:62px}.brand{font-size:17px}
-section,.intro{padding:21px}.intro{padding-top:0}
-.avatar{width:102px;height:102px;font-size:36px;margin-top:-51px;border-width:4px}
-.row{gap:4px}.actions{gap:6px}.actions a{font-size:13px;padding:6px 11px}.role{font-size:18px}
-main{margin-top:14px}nav a:nth-child(3){display:none}
+h1{font-size:min(12vw,200px);line-height:.81;letter-spacing:-.085em;margin:.22em 0 .19em -.055em;font-weight:700}
+i,em{font-family:Georgia,serif;font-weight:400}
+h1 i{font-size:1.13em;letter-spacing:-.085em}
+.label:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 14px currentColor;margin-right:12px}
+.role{font-size:clamp(17px,1.65vw,28px);letter-spacing:-.035em}
+.actions{margin-top:30px;font-size:15px;gap:24px}
+.actions a:first-child{background:var(--acid);color:#09090e;border-radius:40px;padding:12px 23px;font-weight:bold}
+.actions a:first-child:hover{background:white}
+.strip,.skills,footer{justify-content:space-between;border-top:1px solid var(--line);padding:22px 0;color:#b9bac6}
+button{color:inherit;background:none;border:0;cursor:pointer;padding:8px 0}
+.skills{font:bold clamp(14px,2.1vw,36px) Arial;letter-spacing:-.045em;color:var(--ink);text-transform:none;border-bottom:1px solid var(--line);gap:10px}
+.skills b{color:#ae91ff;font-weight:400}
+section,aside{scroll-margin:20px}
+#about,#projects,aside{padding:7vw 0;border-bottom:1px solid var(--line)}
+#about,aside{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+h2{font-size:clamp(40px,6vw,102px);letter-spacing:-.065em;line-height:1;font-weight:500;margin-bottom:38px}
+p{color:#c6c6d0;max-width:60ch}
+article{border-top:1px solid var(--line);padding:26px 0}
+h3{font-size:clamp(22px,2.3vw,40px);font-weight:400;letter-spacing:-.045em}
+#projects article{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
+#projects h3{font:var(--mono);color:#b4aed1}
+h3 a{display:block;color:var(--ink);font:clamp(27px,3.4vw,60px) Arial;letter-spacing:-.05em;margin-bottom:7px}
+small{display:block;line-height:1.6;color:#ae91ff;margin:8px 0}
+footer{padding:40px 0;border:0}
+@media(max-width:850px){
+nav{gap:16px;height:66px}nav a[href="#background"]{display:none}
+#profile{display:flex;flex-direction:column-reverse;align-items:stretch;padding:0 0 30px;min-height:0}
+figure{position:relative;right:auto;width:100%;height:min(82vw,410px)}
+h1{font-size:20vw;margin-top:.17em}
+h1 i{font-size:1.06em}
+.skills{flex-wrap:wrap;justify-content:center}
+#about,#projects article,aside{display:block}
+#about,#projects,aside{padding:52px 0}
+h2{margin-bottom:26px}
+#projects p{margin-top:14px}
+.strip,footer,nav,button{font-size:11px;gap:12px}
+aside section+section{margin-top:32px}
 }
-@media(max-width:365px){.row{flex-wrap:wrap}.actions{padding-top:4px}}
-</style>
-</head>
+</style></head>
 <body>
-<header><nav><a class="brand" href="#profile">Damien Lando<b>.</b></a><a href="#about">About</a><a href="#background">Background</a><a href="#projects">Projects</a></nav></header>
+<nav><a class="logo" href="#profile">DL<b>✳</b></a><a href="#about">About</a><a href="#projects">Work</a><a href="#background">Background</a><a href="https://www.linkedin.com/in/damienlando/">LinkedIn ↗</a></nav>
 <main>
 <section id="profile">
-<svg viewBox="0 0 1040 224" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-<defs>
-<linearGradient id="sky" x2="1" y2=".25"><stop stop-color="#103862"/><stop offset=".65" stop-color="#338aca"/><stop offset="1" stop-color="#99dce5"/></linearGradient>
-<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#fff" opacity=".16"/></pattern>
-<pattern id="windows" width="12" height="13" patternUnits="userSpaceOnUse"><rect width="5" height="6" fill="#9ad6eb" opacity=".35"/></pattern>
-</defs>
-<rect width="1040" height="224" fill="url(#sky)"/><rect width="1040" height="224" fill="url(#grid)"/>
-<circle cx="861" cy="111" r="77" fill="#ffdfa1"/>
-<path d="M0 180L1040 36M0 200L1040 78M0 119L1040 186" stroke="white" opacity=".25"/>
-<path fill="#387aaa" d="M0 224V162h140v-18h70v30h98v-17h92v-30h42v40h63v-22h77v-30h28v48h85v-17h43v20h68v-38h34v37h90v-56h53v48h57v67"/>
-<g fill="#164b78">
-<path d="M0 224v-38h294v-14h76v26h72v-35h70v22h50v-39h22v-10h16v47h37v-41h89v32h54v-17h92v23h43v-41h88v23h37v62"/>
-<path d="M640 142q3-24 9-24l2-20 2 20q10 3 10 24m-2 0q0-34 18-40v-9h3V79h2v14h3v9q19 6 19 40m-3 0q2-24 10-24l2-20 2 20q7 2 9 24"/>
-<path d="M801 202l6-115h6l6 115M809 15h2v68h-2z"/><circle cx="810" cy="84" r="15"/>
-</g>
-<path d="M796 84h28m-25 6h22m-14-35h6" stroke="#bce9fa" stroke-width="2"/>
-<path fill="url(#windows)" d="M452 170h55v38h-55zm193-20h76v35h-76zm277-4h76v48h-76z"/>
-<path fill="#102f53" d="M0 224v-24h300v-10h87v15h104v-8h77v-12h43v12h91v-16h64v19h61v-18h59v15h84v-10h70v37"/>
-<g stroke="#d7efff" fill="none" opacity=".7" stroke-width="2"><path d="M533 75q8-2 13 5 4-9 13-9m-64 25q6-2 10 4 3-7 10-8m417-25q8-2 12 4 5-9 13-8"/></g>
-</svg>
-<div class="intro">
-<div class="row"><div class="avatar" aria-hidden="true">DL</div><div class="actions"><a href="https://www.linkedin.com/in/damienlando/">LinkedIn ↗</a><a href="https://github.com/damienneimad">GitHub ↗</a></div></div>
-<h1>Damien Lando</h1>
+<div><div class="label">Berlin, Germany</div>
+<h1>Damien<br><i>Lando</i></h1>
 <p class="role">Python development &amp; software testing</p>
-<p>Berlin, Germany</p>
-<div class="tags"><span>Python</span><span>SQL</span><span>APIs</span><span>Postman</span><span>Software testing</span></div>
-</div></section>
-<div class="grid"><div>
-<section id="about"><h2>About me</h2>
-<p>I started in mechatronics and managed construction projects before moving into software. These days I write Python to automate repetitive work and use Postman to test APIs.</p>
-<p style="margin-top:12px">I still like getting my hands dirty. Away from the keyboard, I work on bikes and experiment with smart farming.</p></section>
-<section id="projects"><h2>Selected projects</h2>
+<div class="actions"><a href="#projects">Selected work ↓</a><a href="https://github.com/damienneimad">GitHub ↗</a></div></div>
+<figure aria-label="Generative sculpture of a luminous trefoil knot"><canvas aria-hidden="true"></canvas></figure>
+</section>
+<div class="strip"><span>Fig. 01 &nbsp; / &nbsp; Trefoil</span><button hidden type="button">Ⅱ Pause motion</button></div>
+<div class="skills">Python <b>✳</b> SQL <b>✳</b> APIs <b>✳</b> Postman <b>✳</b> Software testing</div>
+<section id="about"><h2>About <em>me</em></h2><div><p>I started in mechatronics and managed construction projects before moving into software. These days I write Python to automate repetitive work and use Postman to test APIs.</p>
+<p style="margin-top:12px">I still like getting my hands dirty. Away from the keyboard, I work on bikes and experiment with smart farming.</p></div></section>
+<section id="projects"><h2>Selected <em>work</em></h2>
 <article><h3><a href="https://github.com/damienneimad/Best-Buy">Best Buy ↗</a> · Python</h3><p>I modeled a store’s products, promotions and orders as Python objects so each part of the checkout process has a clear responsibility.</p></article>
 <article><h3><a href="https://github.com/damienneimad/zootopia">Zootopia ↗</a> · JSON &amp; HTML</h3><p>A Python script turns animal data into a web page. Updating the JSON file changes the content without editing the HTML template.</p></article>
 <article><h3><a href="https://github.com/damienneimad/masterblog">Masterblog ↗</a> · Flask</h3><p>A small blog application built to explore how Flask handles web requests and serves posts.</p></article>
 <article><h3><a href="https://github.com/damienneimad/Queen-Royal-Game-forked-">Queen Royal Game ↗</a></h3><p>Start on a random Wikipedia article and follow links until you reach Queen Elizabeth II.</p></article>
-</section></div>
+</section>
 <aside>
 <section id="background"><h2>Background</h2>
 <article><h3>Masterschool</h3><small>Berlin · 2024–2025</small><p>Software development</p></article>
@@ -101,6 +91,57 @@ main{margin-top:14px}nav a:nth-child(3){display:none}
 <article><h3>French</h3><p>Native or bilingual</p></article>
 <article><h3>English</h3><p>Professional proficiency</p></article>
 <article><h3>German</h3><p>Fluent</p></article></section>
-</aside></div>
-</main><footer>Damien Lando · Berlin<a href="#profile">Back to top ↑</a></footer>
-</body></html>
+</aside>
+</main><footer>Damien Lando · Berlin<a href="#profile">Back to profile ↑</a></footer>
+<script>
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d'), btn=document.querySelector('button');
+const {sin,cos,PI}=Math, tau=2*PI;
+let time=0,last=0,tilt=0,target=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function point(t){
+  const x=sin(t)+2*sin(2*t),y=cos(t)-2*cos(2*t)+.43,z=-sin(3*t);
+  const a=.27*sin(time*.45)+tilt,b=.18*cos(time*.4);
+  const u=x*cos(a)+z*sin(a),v=z*cos(a)-x*sin(a);
+  return [u,y*cos(b)-v*sin(b),v*cos(b)+y*sin(b)];
+}
+function draw(){
+  const w=canvas.width,h=canvas.height,k=Math.min(w,h)/7.65;
+  ctx.setTransform(k,0,0,k,w/2,h/2);
+  ctx.clearRect(-w/k,-h/k,2*w/k,2*h/k);
+  const rings=[];
+  for(let i=0;i<390;i++){
+    const t=tau*i/390,[x,y,z]=point(t),[X,Y,Z]=point(t+.001);
+    const depth=(Z-z)/Math.hypot(X-x,Y-y,Z-z);
+    const r=.69+.13*sin(t*5-time)+.08*cos(9*t+time);
+    rings.push({x,y,z,r,depth,angle:Math.atan2(Y-y,X-x),hue:244+65*sin(2*t+time*.3)+18*cos(t*5)});
+  }
+  rings.sort((a,b)=>a.z-b.z);
+  for(const {x,y,z,r,depth,angle,hue} of rings){
+    ctx.beginPath();
+    ctx.ellipse(x,y,r*Math.max(.015,Math.abs(depth)),r,angle,0,tau);
+    ctx.fillStyle='rgba(8,5,25,.13)';
+    ctx.fill();
+    ctx.lineWidth=.012;
+    ctx.strokeStyle='hsla('+hue+',100%,'+(69+z*9)+'%,.9)';
+    ctx.stroke();
+  }
+}
+function frame(now){
+  if(!playing)return;
+  if(now-last>32){
+    time+=Math.min(.06,(now-last)/1000);
+    last=now;tilt+=(target-tilt)*.08;draw();
+  }
+  requestAnimationFrame(frame);
+}
+function label(){btn.textContent=playing?'Ⅱ Pause motion':'▷ Play motion'}
+btn.hidden=false;label();
+btn.onclick=()=>{playing=!playing;label();if(playing)requestAnimationFrame(frame)};
+canvas.onpointermove=e=>{target=(e.offsetX/canvas.clientWidth-.5)*.8};
+canvas.onpointerleave=()=>target=0;
+function resize(){
+  const d=Math.min(devicePixelRatio,1.6);
+  canvas.width=canvas.clientWidth*d;canvas.height=canvas.clientHeight*d;draw();
+}
+resize();window.addEventListener('resize',resize);
+if(playing)requestAnimationFrame(frame);
+</script></body></html>
