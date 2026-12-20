@@ -35,8 +35,8 @@ button{color:inherit;background:none;border:0;cursor:pointer;padding:8px 0}
 .skills{font:bold clamp(14px,2.1vw,36px) Arial;letter-spacing:-.045em;color:var(--ink);text-transform:none;border-bottom:1px solid var(--line);gap:10px}
 .skills b{color:#ae91ff;font-weight:400}
 section,aside{scroll-margin:20px}
-#about,#projects,aside{padding:7vw 0;border-bottom:1px solid var(--line)}
-#about,aside{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+#background,#about,#projects,aside{padding:7vw 0;border-bottom:1px solid var(--line)}
+#background,#about,aside{display:grid;grid-template-columns:1fr 1fr;gap:5%}
 h2{font-size:clamp(40px,6vw,102px);letter-spacing:-.065em;line-height:1;font-weight:500;margin-bottom:38px}
 p{color:#c6c6d0;max-width:60ch}
 article{border-top:1px solid var(--line);padding:26px 0}
@@ -47,31 +47,36 @@ h3 a{display:block;color:var(--ink);font:clamp(27px,3.4vw,60px) Arial;letter-spa
 small{display:block;line-height:1.6;color:#ae91ff;margin:8px 0}
 footer{padding:40px 0;border:0}
 @media(max-width:850px){
-nav{gap:16px;height:66px}nav a[href="#background"]{display:none}
+nav{gap:16px;height:66px}nav a[href="#about"]{display:none}
 #profile{display:flex;flex-direction:column-reverse;align-items:stretch;padding:0 0 30px;min-height:0}
 figure{position:relative;right:auto;width:100%;height:min(82vw,410px)}
 h1{font-size:20vw;margin-top:.17em}
 h1 i{font-size:1.06em}
 .skills{flex-wrap:wrap;justify-content:center}
-#about,#projects article,aside{display:block}
-#about,#projects,aside{padding:52px 0}
+#background,#about,#projects article,aside{display:block}
+#background,#about,#projects,aside{padding:52px 0}
 h2{margin-bottom:26px}
 #projects p{margin-top:14px}
 .strip,footer,nav,button{font-size:11px;gap:12px}
 aside section+section{margin-top:32px}
 }
+#background{border-bottom:0;padding-top:3vw}
 </style></head>
 <body>
-<nav><a class="logo" href="#profile">DL<b>✳</b></a><a href="#about">About</a><a href="#projects">Work</a><a href="#background">Background</a><a href="https://www.linkedin.com/in/damienlando/">LinkedIn ↗</a></nav>
+<nav><a class="logo" href="#profile">DL<b>✳</b></a><a href="#background">Experience</a><a href="#about">About</a><a href="#projects">Work</a><a href="https://www.linkedin.com/in/damienlando/">LinkedIn ↗</a></nav>
 <main>
 <section id="profile">
 <div><div class="label">Berlin, Germany</div>
 <h1>Damien<br><i>Lando</i></h1>
 <p class="role">Python development &amp; software testing</p>
-<div class="actions"><a href="#projects">Selected work ↓</a><a href="https://github.com/damienneimad">GitHub ↗</a></div></div>
+<div class="actions"><a href="#background">Experience ↓</a><a href="https://github.com/damienneimad">GitHub ↗</a></div></div>
 <figure aria-label="Generative sculpture of a luminous trefoil knot"><canvas aria-hidden="true"></canvas></figure>
 </section>
 <div class="strip"><span>Fig. 01 &nbsp; / &nbsp; Trefoil</span><button hidden type="button">Ⅱ Pause motion</button></div>
+<section id="background"><h2>Professional <em>experience</em></h2><div>
+<article><h3>Project management</h3><p>Construction projects in France</p><small>Cantine scolaire, La Queue-les-Yvelines · 2014<br>EHPAD Richaud · 2009</small></article>
+<article><h3>Engineering</h3><p>Mechatronics</p></article>
+</div></section>
 <div class="skills">Python <b>✳</b> SQL <b>✳</b> APIs <b>✳</b> Postman <b>✳</b> Software testing</div>
 <section id="about"><h2>About <em>me</em></h2><div><p>I started in mechatronics and managed construction projects before moving into software. These days I write Python to automate repetitive work and use Postman to test APIs.</p>
 <p style="margin-top:12px">I still like getting my hands dirty. Away from the keyboard, I work on bikes and experiment with smart farming.</p></div></section>
@@ -82,10 +87,9 @@ aside section+section{margin-top:32px}
 <article><h3><a href="https://github.com/damienneimad/Queen-Royal-Game-forked-">Queen Royal Game ↗</a></h3><p>Start on a random Wikipedia article and follow links until you reach Queen Elizabeth II.</p></article>
 </section>
 <aside>
-<section id="background"><h2>Background</h2>
+<section><h2>Education</h2>
 <article><h3>Masterschool</h3><small>Berlin · 2024–2025</small><p>Software development</p></article>
-<article><h3>Project management</h3><p>Construction projects in France</p><small>Cantine scolaire, La Queue-les-Yvelines · 2014<br>EHPAD Richaud · 2009</small></article>
-<article><h3>Engineering</h3><p>Mechatronics</p></article>
+
 </section>
 <section><h2>Languages</h2>
 <article><h3>French</h3><p>Native or bilingual</p></article>
